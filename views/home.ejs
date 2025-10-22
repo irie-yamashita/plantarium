@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/css/home.css">
+    <title>Home</title>
+</head>
+
+<body>
+    <main>
+        <h1>PLANTARIUM</h1>
+        <ul class="crud-list">
+            <li>
+                <a href="/flors"><img src="/images/flor.png" alt="flors">
+                    <p>FLORS</p>
+                </a>
+            </li>
+            <li>
+                <a href="/arbres"><img src="/images/arbre.png" alt="arbres">
+                    <p>ARBRES</p>
+                </a>
+            </li>
+        </ul>
+
+        
+        <div class="user">
+            <div class="flex">
+                <img src="/images/user.svg" alt="user-icon">
+                <p><%= user ? user.username : 'noo'   %></p>
+            </div>
+            <button id="logout-btn">
+                <img src="/images/log-out.svg" alt="log-out">
+            </button>
+        </div>
+    </main>
+</body>
+
+</html>
+
+<script>
+
+    const logoutBtn = document.getElementById('logout-btn'); 
+
+    logoutBtn.addEventListener('click', e => {
+        e.preventDefault()
+        fetch('/logout', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json'
+            }
+        })
+            .then(res => {
+                console.log(res)
+                window.location.href = '/'
+            })
+    });
+</script>
